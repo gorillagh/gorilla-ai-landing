@@ -7,7 +7,7 @@ interface CardProps {
 export function Card({ children, className = "" }: CardProps) {
   return (
     <div
-      className={`bg-[var(--bg-card)] border border-[var(--border-card)] rounded-xl shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] ${className}`}
+      className={`group bg-[var(--bg-card)] border border-[var(--border-card)] rounded-2xl shadow-[var(--shadow-card)] transition-all duration-400 ease-[var(--ease-out)] hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-[var(--gold-border)] ${className}`}
     >
       {children}
     </div>
