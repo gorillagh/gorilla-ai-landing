@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 
 type Theme = "light" | "dark";
 
@@ -17,12 +17,14 @@ export function useTheme() {
     setMounted(true);
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
+  function toggleTheme() {
+    // Read current theme directly from DOM to avoid stale closures
+    const current = document.documentElement.getAttribute("data-theme");
+    const next: Theme = current === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("gorilla-theme", next);
-  }, [theme]);
+    setTheme(next);
+  }
 
   return { theme, toggleTheme, mounted };
 }
