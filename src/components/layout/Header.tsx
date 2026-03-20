@@ -5,18 +5,18 @@ import { NAV_LINKS } from '@/lib/constants';
 
 export function Header() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  // Sync theme state from vanilla JS
   useEffect(() => {
-    const saved = localStorage.getItem('gorilla-theme') as 'light' | 'dark' | null;
-    const initial = saved || 'light';
-    setTheme(initial);
-    if (initial === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    setTheme(current);
+
+    const handleThemeChange = (e: Event) => {
+      setTheme((e as CustomEvent).detail.theme);
+    };
+    window.addEventListener('theme-changed', handleThemeChange);
+    return () => window.removeEventListener('theme-changed', handleThemeChange);
   }, []);
 
   useEffect(() => {
@@ -24,21 +24,6 @@ export function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  function toggleTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    localStorage.setItem('gorilla-theme', next);
-    if (next === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }
-
-  function toggleMobileMenu() {
-    setMobileMenuOpen((prev) => !prev);
-  }
 
   return (
     <nav
@@ -69,7 +54,7 @@ export function Header() {
       <div className="flex items-center gap-4">
         <button
           type="button"
-          onClick={toggleTheme}
+          data-theme-toggle
           className="w-10 h-10 rounded-full border-2 border-[var(--gold)] bg-[var(--toggle-bg)] cursor-pointer flex items-center justify-center text-xl transition-all duration-300 hover:border-[var(--gold-light)] hover:scale-110 hover:shadow-[0_0_12px_rgba(201,162,39,0.3)]"
           aria-label="Toggle theme"
         >
@@ -83,29 +68,29 @@ export function Header() {
         </a>
         <button
           type="button"
-          onClick={toggleMobileMenu}
+          data-mobile-menu
           className="md:hidden bg-transparent border-none text-[var(--text-primary)] text-2xl cursor-pointer p-1"
           aria-label="Toggle menu"
         >
-          {mobileMenuOpen ? '✕' : '☰'}
+          ☰
         </button>
       </div>
 
-      {mobileMenuOpen && (
-        <ul className="flex flex-col absolute top-full left-0 right-0 bg-[var(--bg-nav)] backdrop-blur-[24px] py-5 px-6 gap-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.08)] list-none md:hidden">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-[var(--text-secondary)] no-underline text-[0.82rem] font-semibold tracking-[0.06em] uppercase transition-colors duration-300 hover:text-[var(--gold)]"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul
+        data-mobile-nav
+        className="flex flex-col absolute top-full left-0 right-0 bg-[var(--bg-nav)] backdrop-blur-[24px] py-5 px-6 gap-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.08)] list-none md:hidden"
+      >
+        {NAV_LINKS.map((link) => (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              className="text-[var(--text-secondary)] no-underline text-[0.82rem] font-semibold tracking-[0.06em] uppercase transition-colors duration-300 hover:text-[var(--gold)]"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }

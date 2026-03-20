@@ -31,6 +31,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${ubuntu.variable} ${montserrat.variable}`}
     >
+      <head>
+        <script src="/theme.js" defer />
+      </head>
       <body>{children}</body>
     </html>
   );
