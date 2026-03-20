@@ -6,8 +6,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
-const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
-
 export function Pricing() {
   return (
     <section id="pricing" className="py-[120px] px-6 max-w-[1140px] mx-auto relative">
@@ -19,13 +17,9 @@ export function Pricing() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 items-start">
-        {PRICING_TIERS.map((tier, i) => (
+        {PRICING_TIERS.map((tier) => (
           <motion.div
             key={tier.name}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.7, delay: i * 0.08, ease }}
             whileHover={{ y: -3 }}
             className={`bg-[var(--bg-card)] border rounded-2xl py-11 px-8 flex flex-col relative shadow-[var(--shadow-card)] transition-all duration-400 ${
               tier.featured

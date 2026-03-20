@@ -5,8 +5,6 @@ import { TRACK_RECORD } from "@/lib/constants";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Badge } from "@/components/ui/Badge";
 
-const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
-
 export function TrackRecord() {
   return (
     <section id="track-record" className="py-[120px] px-6 max-w-[1140px] mx-auto relative">
@@ -17,13 +15,9 @@ export function TrackRecord() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-        {TRACK_RECORD.map((item, i) => (
+        {TRACK_RECORD.map((item) => (
           <motion.div
             key={item.name}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.7, delay: i * 0.08, ease }}
             whileHover={{ y: -2 }}
             className="group bg-[var(--bg-card)] border border-[var(--border-card)] rounded-2xl py-10 px-8 shadow-[var(--shadow-card)] relative overflow-hidden transition-all duration-400 hover:shadow-[var(--shadow-card-hover)]"
           >
