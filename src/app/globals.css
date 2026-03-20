@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ── */
+:root {
+  --font-heading: var(--font-ubuntu), 'Ubuntu', sans-serif;
+  --font-body: var(--font-montserrat), 'Montserrat', sans-serif;
+
+  /* Gold accent palette */
+  --gold: #c9a227;
+  --gold-light: #dbb94a;
+  --gold-dim: #a68520;
+  --gold-subtle: rgba(201, 162, 39, 0.08);
+  --gold-border: rgba(201, 162, 39, 0.15);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 0.3s var(--ease-out);
+}
+
+/* ── Light Mode (default) ── */
+[data-theme="light"],
+:root {
+  --bg-primary: #fafafa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-nav: rgba(255, 255, 255, 0.92);
+  --bg-footer: #f0f0f0;
+  --bg-footer-bottom: #e8e8e8;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --border-light: rgba(0, 0, 0, 0.06);
+  --border-card: rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.06), 0 12px 40px rgba(0, 0, 0, 0.06);
+  --shadow-nav: 0 1px 0 rgba(0, 0, 0, 0.04);
+  --hero-glow: rgba(201, 162, 39, 0.04);
+  --pricing-featured-bg: linear-gradient(165deg, rgba(201, 162, 39, 0.06), var(--bg-card) 50%);
+  --track-overlay: rgba(201, 162, 39, 0.03);
+  --step-number-color: rgba(201, 162, 39, 0.12);
+  --toggle-bg: #e8e8e8;
+}
+
+/* ── Dark Mode ── */
+[data-theme="dark"] {
+  --bg-primary: #0e0e0e;
+  --bg-secondary: #141414;
+  --bg-card: #1a1a1a;
+  --bg-nav: rgba(14, 14, 14, 0.92);
+  --bg-footer: #0a0a0a;
+  --bg-footer-bottom: #080808;
+  --text-primary: #f0ede6;
+  --text-secondary: #a0a0a0;
+  --text-muted: #666666;
+  --border-light: rgba(255, 255, 255, 0.06);
+  --border-card: rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.15);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.3), 0 16px 48px rgba(0, 0, 0, 0.2);
+  --shadow-nav: 0 1px 0 rgba(255, 255, 255, 0.04);
+  --hero-glow: rgba(201, 162, 39, 0.05);
+  --pricing-featured-bg: linear-gradient(165deg, rgba(201, 162, 39, 0.08), var(--bg-card) 50%);
+  --track-overlay: rgba(201, 162, 39, 0.03);
+  --step-number-color: rgba(201, 162, 39, 0.08);
+  --toggle-bg: #2a2a2a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+
+/* ── Keyframes ── */
+@keyframes heroGlow {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(1%, -1%) scale(1.03); }
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes scrollHint {
+  0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 0.7; transform: translateX(-50%) translateY(6px); }
+}
+
+/* ── Responsive section padding ── */
+@media (max-width: 768px) {
+  section {
+    padding: 80px 20px !important;
+  }
+}
