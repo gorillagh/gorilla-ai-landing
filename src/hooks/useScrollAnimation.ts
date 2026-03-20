@@ -13,7 +13,7 @@ export function useScrollAnimation(once = true, margin = "-30px" as const) {
 // Only translateY is used for subtle scroll-triggered animation.
 
 export const fadeInUp: Variants = {
-  hidden: { opacity: 1, y: 30 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
@@ -22,7 +22,7 @@ export const fadeInUp: Variants = {
 };
 
 export const fadeIn: Variants = {
-  hidden: { opacity: 1 },
+  hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: { duration: 0.6, ease: "easeOut" },
@@ -37,7 +37,7 @@ export const staggerContainer: Variants = {
 };
 
 export const scaleIn: Variants = {
-  hidden: { opacity: 1, scale: 0.95 },
+  hidden: { opacity: 0, scale: 0.95 },
   visible: {
     opacity: 1,
     scale: 1,

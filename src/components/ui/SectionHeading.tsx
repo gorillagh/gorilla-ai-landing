@@ -15,7 +15,7 @@ export function SectionHeading({ label, title, description, center = false }: Se
   return (
     <div className={center ? "text-center" : ""}>
       <motion.p
-        initial={{ opacity: 1, y: 24 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-30px" }}
         transition={{ duration: 0.7, ease }}
@@ -24,7 +24,7 @@ export function SectionHeading({ label, title, description, center = false }: Se
         {label}
       </motion.p>
       <motion.h2
-        initial={{ opacity: 1, y: 24 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-30px" }}
         transition={{ duration: 0.7, delay: 0.08, ease }}
@@ -33,7 +33,7 @@ export function SectionHeading({ label, title, description, center = false }: Se
       />
       {description && (
         <motion.p
-          initial={{ opacity: 1, y: 24 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-30px" }}
           transition={{ duration: 0.7, delay: 0.16, ease }}

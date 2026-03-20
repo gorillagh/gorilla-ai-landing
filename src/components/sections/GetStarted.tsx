@@ -20,7 +20,7 @@ export function GetStarted() {
         {STEPS.map((step, i) => (
           <motion.div
             key={step.number}
-            initial={{ opacity: 1, y: 24 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-30px" }}
             transition={{ duration: 0.7, delay: i * 0.08, ease }}
@@ -40,7 +40,7 @@ export function GetStarted() {
       </div>
 
       <motion.div
-        initial={{ opacity: 1, y: 24 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-30px" }}
         transition={{ duration: 0.7, delay: 0.24, ease }}

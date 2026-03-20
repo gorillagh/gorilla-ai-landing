@@ -18,13 +18,11 @@ export function useTheme() {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("gorilla-theme", next);
-      return next;
-    });
-  }, []);
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("gorilla-theme", next);
+  }, [theme]);
 
   return { theme, toggleTheme, mounted };
 }

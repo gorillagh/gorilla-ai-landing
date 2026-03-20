@@ -11,7 +11,7 @@ interface CardProps {
 export function Card({ children, className = "", delay = 0 }: CardProps) {
   return (
     <motion.div
-      initial={{ opacity: 1, y: 24 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
