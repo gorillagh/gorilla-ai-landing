@@ -18,7 +18,6 @@
 }
 
 /* ── Light Mode (default) ── */
-[data-theme="light"],
 :root {
   --bg-primary: #fafafa;
   --bg-secondary: #ffffff;
@@ -42,7 +41,7 @@
 }
 
 /* ── Dark Mode ── */
-[data-theme="dark"] {
+.dark {
   --bg-primary: #0e0e0e;
   --bg-secondary: #141414;
   --bg-card: #1a1a1a;

@@ -28,7 +28,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="light"
       suppressHydrationWarning
       className={`${ubuntu.variable} ${montserrat.variable}`}
     >
