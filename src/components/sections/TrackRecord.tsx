@@ -20,7 +20,7 @@ export function TrackRecord() {
         {TRACK_RECORD.map((item, i) => (
           <motion.div
             key={item.name}
-            initial={{ opacity: 0.15, y: 24 }}
+            initial={{ opacity: 1, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-30px" }}
             transition={{ duration: 0.7, delay: i * 0.08, ease }}

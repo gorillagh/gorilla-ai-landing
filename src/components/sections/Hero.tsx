@@ -13,7 +13,7 @@ export function Hero() {
 
       <div className="relative z-[2] max-w-[800px]">
         <motion.div
-          initial={{ opacity: 0.15, y: 24 }}
+          initial={{ opacity: 1, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease }}
           className="text-[3.5rem] mb-7 inline-block animate-[iconFloat_5s_ease-in-out_infinite]"
@@ -21,7 +21,7 @@ export function Hero() {
           🦍
         </motion.div>
         <motion.h1
-          initial={{ opacity: 0.15, y: 24 }}
+          initial={{ opacity: 1, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08, ease }}
           className="font-[family-name:var(--font-heading)] text-[clamp(2.8rem,7vw,5.5rem)] font-bold leading-[1.08] text-[var(--text-primary)] mb-3 tracking-[-0.02em] transition-colors duration-400"
@@ -29,7 +29,7 @@ export function Hero() {
           Gorilla <span className="text-[var(--gold)]">AI</span>
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0.15, y: 24 }}
+          initial={{ opacity: 1, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.16, ease }}
           className="font-[family-name:var(--font-heading)] text-[clamp(1rem,2.2vw,1.35rem)] font-medium text-[var(--gold)] mb-3 tracking-[0.01em]"
@@ -37,7 +37,7 @@ export function Hero() {
           Custom AI Agents for African Businesses
         </motion.p>
         <motion.p
-          initial={{ opacity: 0.15, y: 24 }}
+          initial={{ opacity: 1, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.24, ease }}
           className="text-[clamp(0.95rem,1.8vw,1.15rem)] text-[var(--text-muted)] mb-12 font-medium tracking-[0.04em] uppercase"
@@ -45,7 +45,7 @@ export function Hero() {
           Stop Losing Customers. Start Automating.
         </motion.p>
         <motion.div
-          initial={{ opacity: 0.15, y: 24 }}
+          initial={{ opacity: 1, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.32, ease }}
         >

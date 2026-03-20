@@ -9,11 +9,11 @@ export function useScrollAnimation(once = true, margin = "-30px" as const) {
   return { ref, isInView };
 }
 
-// Animation variants that keep content visible by default.
-// Initial state uses opacity 0.15 minimum so content is never fully hidden.
+// Animation variants — content is always fully visible (opacity: 1).
+// Only translateY is used for subtle scroll-triggered animation.
 
 export const fadeInUp: Variants = {
-  hidden: { opacity: 0.15, y: 30 },
+  hidden: { opacity: 1, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
@@ -22,7 +22,7 @@ export const fadeInUp: Variants = {
 };
 
 export const fadeIn: Variants = {
-  hidden: { opacity: 0.15 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: { duration: 0.6, ease: "easeOut" },
@@ -37,7 +37,7 @@ export const staggerContainer: Variants = {
 };
 
 export const scaleIn: Variants = {
-  hidden: { opacity: 0.15, scale: 0.95 },
+  hidden: { opacity: 1, scale: 0.95 },
   visible: {
     opacity: 1,
     scale: 1,
